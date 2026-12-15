@@ -1,0 +1,98 @@
+ALGORITHM: Secure CAN Communication and ML-Based
+           Intrusion Detection System
+
+BEGIN
+
+1. INITIALIZE SYSTEM
+   Initialize ESP32 transmitter and receiver.
+   Initialize MCP2515 CAN controllers.
+   Establish Wi-Fi and USB serial communication.
+   Initialize cryptographic modules.
+   Load XGBoost and Random Forest models.
+   Initialize LEDs, buzzer and dashboards.
+
+2. WAIT FOR USER INPUT
+
+3. IF Normal Mode is selected THEN
+
+      Read speed, RPM and gear from phone.
+
+      Convert vehicle parameters into an 8-byte CAN payload.
+
+      Apply AES-CTR encryption.
+      Apply PAE authentication procedure.
+      Fragment secured data into CAN frames.
+
+   ELSE IF Attack Mode is selected THEN
+
+      Read selected attack class.
+
+      Generate DoS, Fuzzy, Gear or RPM test traffic.
+
+      Apply the selected authentication scenario.
+      Fragment secured data if required.
+
+   END IF
+
+4. TRANSMIT CAN FRAMES
+   ESP32 transmitter sends frames through CAN bus.
+
+5. RECEIVE CAN FRAMES
+   ESP32 receiver captures incoming CAN frames.
+   Transfer frames to laptop through USB serial.
+
+6. REASSEMBLE MESSAGE
+   Collect and reconstruct the secured message.
+   Check frame sequence, completeness and validity.
+
+7. AUTHENTICATION VERIFICATION
+   Verify the applicable PAE authentication information.
+
+   IF authentication fails THEN
+      Mark message as AUTHENTICATION FAILURE.
+      Generate security alert.
+      GOTO STEP 11.
+   END IF
+
+8. DECRYPTION
+   Decrypt the secured payload using AES-CTR.
+   Recover original Data0–Data7.
+
+9. MACHINE LEARNING DETECTION
+   Prepare Data0–Data7 as model input.
+   Predict attack class using XGBoost Stage 1.
+
+   IF XGBoost confidence < threshold THEN
+      Route input to Random Forest Stage 2.
+      Obtain final prediction.
+   ELSE
+      Retain XGBoost prediction.
+   END IF
+
+10. SECURITY CLASSIFICATION
+
+    IF prediction = NORMAL THEN
+       Set status = NORMAL.
+    ELSE
+       Set status = ATTACK DETECTED.
+    END IF
+
+11. DECISION AND INDICATION
+
+    IF status = NORMAL THEN
+       Activate GREEN LED.
+       Keep RED LED and buzzer OFF.
+    ELSE
+       Activate RED LED and buzzer.
+       Generate attack/security alert.
+    END IF
+
+12. DASHBOARD UPDATE
+
+    Send detection result to phone dashboard.
+    Display vehicle parameters and security status.
+    Store event details in laptop log.
+
+13. REPEAT STEPS 4–12 FOR EACH MESSAGE.
+
+END
